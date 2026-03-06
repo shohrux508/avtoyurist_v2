@@ -2,7 +2,7 @@ import asyncio
 import logging
 from app.config import settings
 from app.container import Container
-from app.services.example_service import ExampleService
+from app.services.llm_service import LLMService
 
 logger = logging.getLogger(__name__)
 
@@ -12,8 +12,7 @@ class App:
 
     def setup_services(self):
         logger.info("Setting up services...")
-        self.container.register("example_service", ExampleService())
-        
+        self.container.register("llm_service", LLMService())        
 
     async def setup_telegram(self):
         if settings.RUN_TELEGRAM:

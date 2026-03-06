@@ -2,12 +2,12 @@ import uvicorn
 from fastapi import FastAPI
 from app.config import settings
 from app.container import Container
-from app.api.routers import example
+from app.api.routers import chat
 
 def create_app(container: Container) -> FastAPI:
     app = FastAPI()
     app.state.container = container
-    app.include_router(example.router)
+    app.include_router(chat.router)
     return app
 
 async def start_api(container: Container):
